@@ -13,14 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 pick_top10.py
+      - name: install deps and mihomo
+        run: |
+          pip install pyyaml
+          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
+          gunzip -f mihomo.gz && chmod +x mihomo
+      - run: MIHOMO_BIN=./mihomo python3 pick_top10.py
       - name: commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sub.txt nodes.txt
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "update top10 $(date -u +%F_%T)"
+          git commit -m "update nodes $(date -u +%F_%T)"
           git push
       - name: purge jsdelivr cache
         run: curl -s "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/sub.txt" || true

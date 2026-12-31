@@ -19,13 +19,20 @@ jobs:
           curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
           gunzip -f mihomo.gz && chmod +x mihomo
       - run: MIHOMO_BIN=./mihomo python3 pick_top10.py
+      - name: validate clash.yaml with mihomo
+        run: |
+          mkdir -p /tmp/mihomo-validate
+          ./mihomo -t -d /tmp/mihomo-validate -f clash.yaml
       - name: commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sub.txt nodes.txt
+          git add sub.txt nodes.txt clash.yaml proxies.yaml
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "update nodes $(date -u +%F_%T)"
           git push
       - name: purge jsdelivr cache
-        run: curl -s "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/sub.txt" || true
+        run: |
+          for f in sub.txt clash.yaml proxies.yaml; do
+            curl -s "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/$f" || true
+          done

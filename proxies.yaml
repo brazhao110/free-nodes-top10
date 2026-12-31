@@ -1,5 +1,5 @@
 # free-nodes-top10 — Mihomo / Clash Meta 完整配置
-# 更新时间: 2026-12-31 19:51:15 +08:00 | 在线节点: 14
+# 更新时间: 2026-12-31 23:44:32 +08:00 | 在线节点: 16
 # 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
 # 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
 # 仅限临时备用，勿用于网银/支付登录。
@@ -19,21 +19,35 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 US 美国01
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  type: hysteria2
-  skip-cert-verify: true
+- name: 🇭🇰 HK 香港02
+  server: 8.210.92.38
+  port: 443
+  type: vless
+  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
+    short-id: d78318845237d9a9
+  servername: www.ebay.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-- name: 🇺🇸 US 美国02
+- name: 🇺🇸 US 美国01
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
   server: 209.50.228.248
   skip-cert-verify: true
   sni: ma2.freeguard.org
   type: hysteria2
+  udp: true
+- name: 🇺🇸 US 美国02
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 51.81.87.73
+  sni: rs6.freeguard.org
+  type: hysteria2
+  skip-cert-verify: true
   udp: true
 - name: 🇺🇸 US 美国03
   password: b652305a-0c63-4527-8cb3-0ea582076124
@@ -107,15 +121,22 @@ proxies:
       User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
     path: /entry/aleque/de10
   xudp: true
-- name: 🇫🇮 FI 芬兰01
+- name: 🇩🇪 DE 德国02
+  server: r8.pythonmakemigreat.wiki
+  port: 8443
   type: vless
-  server: f-input-1.kryvento.ir
-  port: 443
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  encryption: none
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
   tls: true
-  servername: f-output-1.kryvento.ir
-  skip-cert-verify: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
   udp: true
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -131,6 +152,49 @@ proxies:
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇪🇪 EE 爱沙尼亚01
+  network: xhttp
+  port: 8443
+  server: 132.243.65.220
+  servername: ee3.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+- name: 🇩🇪 DE 德国03
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+- name: 🇫🇮 FI 芬兰01
+  type: vless
+  server: f-input-1.kryvento.ir
+  port: 443
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  encryption: none
+  tls: true
+  servername: f-output-1.kryvento.ir
+  skip-cert-verify: true
+  udp: true
 - name: 🌐 其他01
   type: vless
   server: 151.243.137.69
@@ -145,16 +209,6 @@ proxies:
   reality-opts:
     public-key: N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI
     short-id: 6e2db02bd362b772
-- name: 🇮🇷 IR 伊朗01
-  type: vless
-  server: 5.61.28.51
-  port: 443
-  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
-  encryption: none
-  tls: true
-  servername: v5p.sabermusic.ir
-  skip-cert-verify: true
-  udp: true
 - name: 🌐 其他02
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
@@ -162,20 +216,4 @@ proxies:
   skip-cert-verify: true
   sni: la.freeguard.org
   type: hysteria2
-  udp: true
-- alpn:
-  - h3
-  client-fingerprint: chrome
-  name: 🌐 其他03
-  network: ws
-  port: 443
-  server: 104.21.46.87
-  servername: lunex.zonexbest.xyz
-  tls: true
-  type: vless
-  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
-  ws-opts:
-    headers:
-      Host: lunex.zonexbest.xyz
-    path: /Lunex
   udp: true

@@ -1,7 +1,7 @@
 # free-nodes-top10 — Mihomo / Clash Meta 完整配置
-# 更新时间: 2026-12-31 19:37:47 +08:00 | 在线节点: 20
-# 订阅地址 (Statically): https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
-# 订阅地址 (jsDelivr):   https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
+# 更新时间: 2026-12-31 19:51:15 +08:00 | 在线节点: 14
+# 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
+# 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
 # 仅限临时备用，勿用于网银/支付登录。
 
 mixed-port: 7890
@@ -47,53 +47,7 @@ dns:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
 proxies:
-- alterId: '0'
-  cipher: auto
-  name: 🇭🇰 HK 香港01
-  network: ws
-  port: 443
-  server: copies-prevent-corporate-matt.trycloudflare.com
-  servername: copies-prevent-corporate-matt.trycloudflare.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
-  ws-opts:
-    headers:
-      Host: copies-prevent-corporate-matt.trycloudflare.com
-    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
-  xudp: true
-- name: 🇭🇰 HK 香港02
-  server: 8.210.92.38
-  port: 443
-  type: vless
-  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
-    short-id: d78318845237d9a9
-  servername: www.ebay.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇭🇰 HK 香港03
-  type: vmess
-  server: ven.spread-dev.com
-  port: 8566
-  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: ven.spread-dev.com
-  network: ws
-  ws-opts:
-    path: /b27d73a/
-    headers:
-      Host: ven.spread-dev.com
-  udp: true
-- name: 🇭🇰 HK 香港04
+- name: 🇭🇰 HK 香港01
   server: 8.217.1.203
   port: 8443
   type: vless
@@ -107,27 +61,13 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇸🇬 SG 新加坡01
-  network: ws
-  port: 443
-  server: 104.19.0.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
-  udp: true
 - name: 🇺🇸 US 美国01
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
-  server: 23.82.99.162
-  skip-cert-verify: true
-  sni: dal3.freeguard.org
-  tls: false
+  server: 51.81.87.73
+  sni: rs6.freeguard.org
   type: hysteria2
+  skip-cert-verify: true
   udp: true
 - name: 🇺🇸 US 美国02
   password: b652305a-0c63-4527-8cb3-0ea582076124
@@ -135,15 +75,14 @@ proxies:
   server: 209.50.228.248
   skip-cert-verify: true
   sni: ma2.freeguard.org
-  tls: false
   type: hysteria2
   udp: true
 - name: 🇺🇸 US 美国03
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
+  server: 23.82.99.162
+  skip-cert-verify: true
+  sni: dal3.freeguard.org
   type: hysteria2
   udp: true
 - alterId: 0
@@ -162,34 +101,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
     path: /hls/cctv5phd.m3u8
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: 🇳🇱 NL 荷兰01
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 95.155.131.160
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-- client-fingerprint: chrome
-  name: 🇩🇪 DE 德国01
-  network: xhttp
-  port: 8443
-  server: 84.21.189.167
-  servername: de3.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-- name: 🇳🇱 NL 荷兰02
+- name: 🇳🇱 NL 荷兰01
   server: 50.7.41.78
   port: 443
   type: vless
@@ -205,23 +117,38 @@ proxies:
     path: /account/verify
     host: cloudflarestatus.com
   udp: true
-- name: 🇩🇪 DE 德国02
-  server: r8.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: chrome
+- client-fingerprint: chrome
+  name: 🇩🇪 DE 德国01
   network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
+  port: 8443
+  server: 84.21.189.167
+  servername: de3.relaysurf.icu
+  tls: true
+  type: vless
   udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: 🇷🇴 RO 罗马尼亚01
+  network: ws
+  port: 443
+  server: 82.148.239.211
+  servername: de10-ru.node.aleque-cdn.net
+  tls: true
+  type: vless
+  udp: true
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  ws-opts:
+    headers:
+      Host: de10-ru.node.aleque-cdn.net
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
+    path: /entry/aleque/de10
+  xudp: true
 - name: 🇫🇮 FI 芬兰01
   type: vless
   server: f-input-1.kryvento.ir
@@ -232,39 +159,20 @@ proxies:
   servername: f-output-1.kryvento.ir
   skip-cert-verify: true
   udp: true
-- name: 🇩🇪 DE 德国03
-  server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: 🇳🇱 NL 荷兰02
+  network: tcp
+  port: 52014
   reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: stream.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: 🇪🇪 EE 爱沙尼亚01
-  network: xhttp
-  port: 8443
-  server: 132.243.65.220
-  servername: ee3.relayhub.icu
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 95.155.131.160
+  servername: cloudflare.com
   tls: true
   type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
 - name: 🌐 其他01
   type: vless
   server: 151.243.137.69
@@ -279,15 +187,6 @@ proxies:
   reality-opts:
     public-key: N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI
     short-id: 6e2db02bd362b772
-- name: 🌐 其他02
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 103.97.91.17
-  skip-cert-verify: false
-  sni: la.freeguard.org
-  tls: false
-  type: hysteria2
-  udp: true
 - name: 🇮🇷 IR 伊朗01
   type: vless
   server: 5.61.28.51
@@ -297,6 +196,14 @@ proxies:
   tls: true
   servername: v5p.sabermusic.ir
   skip-cert-verify: true
+  udp: true
+- name: 🌐 其他02
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 103.97.91.17
+  skip-cert-verify: true
+  sni: la.freeguard.org
+  type: hysteria2
   udp: true
 - alpn:
   - h3
@@ -322,7 +229,6 @@ proxy-groups:
   - 🌏 亚太低延迟
   - 🛡️ 故障转移
   - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -334,26 +240,20 @@ proxy-groups:
   interval: 180
   tolerance: 50
   lazy: false
-  proxies: &id001
+  proxies:
   - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
-  - 🇭🇰 HK 香港03
-  - 🇭🇰 HK 香港04
-  - 🇸🇬 SG 新加坡01
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
   - 🇳🇱 NL 荷兰01
   - 🇩🇪 DE 德国01
-  - 🇳🇱 NL 荷兰02
-  - 🇩🇪 DE 德国02
+  - 🇷🇴 RO 罗马尼亚01
   - 🇫🇮 FI 芬兰01
-  - 🇩🇪 DE 德国03
-  - 🇪🇪 EE 爱沙尼亚01
+  - 🇳🇱 NL 荷兰02
   - 🌐 其他01
-  - 🌐 其他02
   - 🇮🇷 IR 伊朗01
+  - 🌐 其他02
   - 🌐 其他03
 - name: 🌏 亚太低延迟
   type: url-test
@@ -363,10 +263,6 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
-  - 🇭🇰 HK 香港03
-  - 🇭🇰 HK 香港04
-  - 🇸🇬 SG 新加坡01
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
@@ -374,33 +270,40 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
-  - 🇭🇰 HK 香港03
-  - 🇭🇰 HK 香港04
-  - 🇸🇬 SG 新加坡01
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
   - 🇳🇱 NL 荷兰01
   - 🇩🇪 DE 德国01
-  - 🇳🇱 NL 荷兰02
-  - 🇩🇪 DE 德国02
+  - 🇷🇴 RO 罗马尼亚01
   - 🇫🇮 FI 芬兰01
-  - 🇩🇪 DE 德国03
-  - 🇪🇪 EE 爱沙尼亚01
+  - 🇳🇱 NL 荷兰02
   - 🌐 其他01
-  - 🌐 其他02
   - 🇮🇷 IR 伊朗01
+  - 🌐 其他02
   - 🌐 其他03
 - name: 🖐️ 手动切换
   type: select
-  proxies: *id001
+  proxies:
+  - 🇭🇰 HK 香港01
+  - 🇺🇸 US 美国01
+  - 🇺🇸 US 美国02
+  - 🇺🇸 US 美国03
+  - 🇺🇸 US 美国04
+  - 🇳🇱 NL 荷兰01
+  - 🇩🇪 DE 德国01
+  - 🇷🇴 RO 罗马尼亚01
+  - 🇫🇮 FI 芬兰01
+  - 🇳🇱 NL 荷兰02
+  - 🌐 其他01
+  - 🇮🇷 IR 伊朗01
+  - 🌐 其他02
+  - 🌐 其他03
 - name: 🤖 AI 服务
   type: select
   proxies:
   - 🇺🇸 美国节点
-  - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
   - 🚀 节点选择
   - ♻️ 自动选择
@@ -414,7 +317,6 @@ proxy-groups:
   - ♻️ 自动选择
   - 🛡️ 故障转移
   - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -424,7 +326,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - 🇺🇸 美国节点
-  - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
   - 🇪🇺 欧洲节点
   - ♻️ 自动选择
@@ -434,7 +335,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - 🌏 亚太低延迟
-  - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
   - 🛡️ 故障转移
@@ -447,7 +347,6 @@ proxy-groups:
   - ♻️ 自动选择
   - 🛡️ 故障转移
   - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -460,7 +359,6 @@ proxy-groups:
   - ♻️ 自动选择
   - DIRECT
   - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -487,7 +385,6 @@ proxy-groups:
   - DIRECT
   - 🚀 节点选择
   - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
   - 🖐️ 手动切换
 - name: 🛑 广告拦截
@@ -517,17 +414,6 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
-  - 🇭🇰 HK 香港03
-  - 🇭🇰 HK 香港04
-- name: 🇸🇬 新加坡节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 50
-  lazy: false
-  proxies:
-  - 🇸🇬 SG 新加坡01
 - name: 🇺🇸 美国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -548,11 +434,9 @@ proxy-groups:
   proxies:
   - 🇳🇱 NL 荷兰01
   - 🇩🇪 DE 德国01
-  - 🇳🇱 NL 荷兰02
-  - 🇩🇪 DE 德国02
+  - 🇷🇴 RO 罗马尼亚01
   - 🇫🇮 FI 芬兰01
-  - 🇩🇪 DE 德国03
-  - 🇪🇪 EE 爱沙尼亚01
+  - 🇳🇱 NL 荷兰02
 - name: 🌐 其他节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -561,8 +445,8 @@ proxy-groups:
   lazy: false
   proxies:
   - 🌐 其他01
-  - 🌐 其他02
   - 🇮🇷 IR 伊朗01
+  - 🌐 其他02
   - 🌐 其他03
 rule-providers:
   private:

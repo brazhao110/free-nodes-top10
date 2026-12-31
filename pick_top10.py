@@ -175,12 +175,28 @@ def region_group_of(code):
     return "🌐 其他节点"
 
 
-def sanitize_proxy(p, final_name):
+def sanitize_proxy(p, final_name, source_link=""):
     q = copy.deepcopy(p)
     q.pop("dialer-proxy", None)
     for k in [k for k in list(q.keys()) if str(k).startswith("x-")]:
         q.pop(k, None)
     q["name"] = final_name
+    for int_key in ("port", "alterId"):
+        if int_key in q:
+            try:
+                q[int_key] = int(q[int_key])
+            except (ValueError, TypeError):
+                pass
+    if q.get("type") == "hysteria2":
+        q.pop("tls", None)
+    if source_link and "://" in source_link and not source_link.startswith("vmess://"):
+        try:
+            u = urllib.parse.urlparse(source_link)
+            qs = {k.lower(): v for k, v in urllib.parse.parse_qs(u.query).items()}
+            if qs.get("insecure", [""])[0] == "1" or qs.get("allowinsecure", [""])[0] == "1":
+                q["skip-cert-verify"] = True
+        except Exception:
+            pass
     if q.get("type") not in ("http", "socks5") and "udp" not in q:
         q["udp"] = True
     return q
@@ -221,8 +237,7 @@ def alive_filter(cand):
         p = by_name.get(info(link)[5].strip())
         if not p:
             continue
-        q = copy.deepcopy(p)
-        q["name"] = f"N{len(meta):03d}"
+        q = sanitize_proxy(p, f"N{len(meta):03d}", link)
         if egress_url and q.get("type") != "hysteria2":
             q["dialer-proxy"] = "EGRESS"
         proxies.append(q)
@@ -271,7 +286,7 @@ def alive_filter(cand):
 
     def delay_one(i):
         for _ in range(2):
-            q = urllib.parse.urlencode({"url": "http://www.gstatic.com/generate_204", "timeout": 6000})
+            q = urllib.parse.urlencode({"url": "https://www.gstatic.com/generate_204", "timeout": 6000})
             try:
                 req = urllib.request.Request(f"http://127.0.0.1:19092/proxies/N{i:03d}/delay?" + q)
                 r = json.load(opener.open(req, timeout=15))
@@ -379,7 +394,7 @@ def build_clash_config(clash_proxies, proxy_meta):
         "interval": 180,
         "tolerance": 50,
         "lazy": False,
-        "proxies": all_names,
+        "proxies": list(all_names),
     })
     if apac_names:
         groups.append({
@@ -389,7 +404,7 @@ def build_clash_config(clash_proxies, proxy_meta):
             "interval": 180,
             "tolerance": 50,
             "lazy": False,
-            "proxies": apac_names,
+            "proxies": list(apac_names),
         })
     groups.append({
         "name": "🛡️ 故障转移",
@@ -397,12 +412,12 @@ def build_clash_config(clash_proxies, proxy_meta):
         "url": TEST_URL,
         "interval": 120,
         "lazy": False,
-        "proxies": apac_names + other_from_apac,
+        "proxies": list(apac_names) + list(other_from_apac),
     })
     groups.append({
         "name": "🖐️ 手动切换",
         "type": "select",
-        "proxies": all_names,
+        "proxies": list(all_names),
     })
 
     # Layer 2: Scene / App groups
@@ -734,7 +749,7 @@ def main():
         final_name = f"{label}{counts[label]:02d}"
         out_links.append(link.split("#")[0] + "#" + urllib.parse.quote(final_name))
         if pdict is not None:
-            clash_proxies.append(sanitize_proxy(pdict, final_name))
+            clash_proxies.append(sanitize_proxy(pdict, final_name, link))
             proxy_meta.append({
                 "name": final_name,
                 "label": label,
@@ -750,6 +765,10 @@ def main():
     if clash_proxies:
         import yaml
 
+        class NoAliasDumper(yaml.SafeDumper):
+            def ignore_aliases(self, data):
+                return True
+
         now_cn = (
             datetime.datetime.now(datetime.timezone.utc)
             + datetime.timedelta(hours=8)
@@ -758,15 +777,15 @@ def main():
         header = (
             "# free-nodes-top10 — Mihomo / Clash Meta 完整配置\n"
             f"# 更新时间: {now_cn} | 在线节点: {len(clash_proxies)}\n"
-            "# 订阅地址 (Statically): https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml\n"
-            "# 订阅地址 (jsDelivr):   https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml\n"
+            "# 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml\n"
+            "# 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml\n"
             "# 仅限临时备用，勿用于网银/支付登录。\n\n"
         )
         open("clash.yaml", "w", encoding="utf-8").write(
-            header + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=1000)
+            header + yaml.dump(cfg, Dumper=NoAliasDumper, allow_unicode=True, sort_keys=False, width=1000)
         )
         open("proxies.yaml", "w", encoding="utf-8").write(
-            header + yaml.safe_dump({"proxies": clash_proxies}, allow_unicode=True, sort_keys=False, width=1000)
+            header + yaml.dump({"proxies": clash_proxies}, Dumper=NoAliasDumper, allow_unicode=True, sort_keys=False, width=1000)
         )
         print("wrote clash.yaml & proxies.yaml with", len(clash_proxies), "proxies and", len(cfg["proxy-groups"]), "groups")
 

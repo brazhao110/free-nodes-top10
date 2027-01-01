@@ -1,5 +1,5 @@
 # free-nodes-top10 — Mihomo / Clash Meta 完整配置
-# 更新时间: 2027-01-01 12:00:55 +08:00 | 在线节点: 14
+# 更新时间: 2027-01-02 00:03:17 +08:00 | 在线节点: 21
 # 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
 # 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
 # 仅限临时备用，勿用于网银/支付登录。
@@ -47,28 +47,6 @@ dns:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
 proxies:
-- name: 🇭🇰 HK 香港01
-  server: 8.210.92.38
-  port: 443
-  type: vless
-  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
-    short-id: d78318845237d9a9
-  servername: www.ebay.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇭🇰 HK 香港02
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  udp: true
 - name: 🇯🇵 JP 日本01
   obfs: salamander
   obfs-password: bstvav34c52yyiry
@@ -79,15 +57,47 @@ proxies:
   type: hysteria2
   skip-cert-verify: true
   udp: true
-- name: 🇸🇬 SG 新加坡01
-  type: vless
-  server: specialforces.asia
+- name: 🇯🇵 JP 日本02
+  server: 45.143.234.187
   port: 443
-  uuid: ced310d4-b55a-484a-a048-7d5151347c55
-  encryption: none
+  type: vless
+  uuid: 17d0cecd-f88b-442f-a569-2be8ae2a3f0b
   tls: true
-  servername: m.zoom.us
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6zbyAGTOEGPs8sbqJHrLXUuMzJDMfS6vtmyPbgBgITg
+    short-id: 6fe1843d7ae4a7ee
+  servername: www.apple.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇸🇬 SG 新加坡01
+  server: 18.136.202.250
+  port: 443
+  type: vless
+  uuid: 627d2f8b-732f-4089-9288-9eb48b9d3a39
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: jWtytRxB31Gi9JFRAOqEfspHv-wcVnDRWQzbAViSi2c
+    short-id: 183dc5f4be0abfb8
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇸🇬 SG 新加坡02
+  server: sg-sg-003.superfast-vpn.com
+  port: 443
+  type: vless
+  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
+    short-id: 2a51b55c
+  servername: www.googletagmanager.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - name: 🇺🇸 US 美国01
   password: b652305a-0c63-4527-8cb3-0ea582076124
@@ -99,7 +109,7 @@ proxies:
   udp: true
 - name: 🇺🇸 US 美国02
   type: vmess
-  server: 38.64.138.84
+  server: 169.197.141.95
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -109,6 +119,57 @@ proxies:
   servername: xmfhlpy.com
   udp: true
 - name: 🇺🇸 US 美国03
+  type: vmess
+  server: 87.249.134.168
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+- client-fingerprint: chrome
+  name: 🇺🇸 US 美国04
+  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  port: 443
+  server: 216.167.38.175
+  skip-cert-verify: false
+  sni: 216-167-38-175.sslip.io
+  type: trojan
+  udp: true
+- auth: 35a9ecb40902c0046d5e3288fdd209a6
+  name: 🇺🇸 US 美国05
+  password: 35a9ecb40902c0046d5e3288fdd209a6
+  port: 8443
+  server: 64.83.31.233
+  skip-cert-verify: true
+  sni: 64.83.31.233
+  type: hysteria2
+  udp: true
+- name: 🇺🇸 US 美国06
+  server: 23.27.245.207
+  port: 443
+  type: vless
+  uuid: 82f959c3-f99f-4357-ab2b-f779e14e6676
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 23.27.245.207.sslip.io
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇺🇸 US 美国07
+  type: vmess
+  server: 169.197.141.121
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇺🇸 US 美国08
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
   server: 23.82.99.162
@@ -116,83 +177,113 @@ proxies:
   sni: dal3.freeguard.org
   type: hysteria2
   udp: true
+- name: 🇺🇸 US 美国09
+  server: 45.43.192.24
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇺🇸 US 美国10
+  server: 38.246.235.82
+  port: 2053
+  type: vless
+  uuid: 8e034402-8c46-486f-97fd-51d90b1e1fdd
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: W43MrIotT8mjxafOuCParPf_eScQl4yBhHLo7eYhFVE
+    short-id: f8296be629de3832
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇺🇸 US 美国11
+  server: 38.91.100.217
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - alterId: 0
   cipher: auto
-  name: 🇺🇸 US 美国04
-  network: ws
-  port: 443
-  server: guanwang.awsno.com
-  servername: guanwang.awsno.com
+  name: 🇳🇱 NL 荷兰01
+  network: tcp
+  port: 11371
+  server: 95.155.131.132
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: 🇳🇱 NL 荷兰01
-  network: tcp
-  packet-encoding: xudp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 95.155.131.160
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-- client-fingerprint: chrome
-  name: 🇩🇪 DE 德国01
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇳🇱 NL 荷兰02
   network: xhttp
   port: 8443
-  server: 84.21.189.167
-  servername: de3.relaysurf.icu
+  server: gcgliii.figlimigli.ink
+  servername: gcgliii.figlimigli.ink
   tls: true
   type: vless
   udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
   xhttp-opts:
-    mode: packet-up
-    path: /connect
+    mode: stream-up
+    path: /orbit/acb41978d52a339771d00d9337ae4402
+  xudp: true
 - alpn:
   - h2
   - http/1.1
   client-fingerprint: firefox
-  name: 🇷🇴 RO 罗马尼亚01
-  network: ws
-  port: 443
-  server: 82.148.239.211
-  servername: de10-ru.node.aleque-cdn.net
+  encryption: none
+  name: 🇷🇺 RU 俄罗斯01
+  network: xhttp
+  port: 8444
+  server: 185.126.66.103
+  servername: ru-366-72e2.tunel-to-russia.site
   tls: true
   type: vless
   udp: true
-  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
-  ws-opts:
-    headers:
-      Host: de10-ru.node.aleque-cdn.net
-      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
-    path: /entry/aleque/de10
+  uuid: 68e18236-7c1d-4649-b7a1-34a530e50b16
+  xhttp-opts:
+    host: ru-366-72e2.tunel-to-russia.site
+    mode: auto
+    path: /xh
   xudp: true
 - name: 🌐 其他01
-  type: vless
-  server: 151.243.137.69
-  port: 443
-  uuid: 93cd0a98-d0f4-4d4b-87af-e026bdf3d131
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 103.97.91.17
+  skip-cert-verify: true
+  sni: la.freeguard.org
+  type: hysteria2
   udp: true
-  network: tcp
-  flow: xtls-rprx-vision
+- name: 🇸🇦 其他01
+  server: 130.94.120.81
+  port: 443
+  type: vless
+  uuid: 02889acc-ec94-4529-bb57-1ea9c0c82d92
   tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: H9m_8VF9PWF2NTCNCJT38h3zFB5rj0rC33NI56UVQ2w
+    short-id: bab903504066c4ca
   servername: www.ubuntu.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI
-    short-id: 6e2db02bd362b772
+  network: tcp
+  udp: true
 - alpn:
   - h3
   client-fingerprint: chrome
@@ -209,14 +300,6 @@ proxies:
       Host: lunex.zonexbest.xyz
     path: /Lunex
   udp: true
-- name: 🌐 其他03
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 103.97.91.17
-  skip-cert-verify: true
-  sni: la.freeguard.org
-  type: hysteria2
-  udp: true
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -224,7 +307,6 @@ proxy-groups:
   - ♻️ 自动选择
   - 🌏 亚太低延迟
   - 🛡️ 故障转移
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
@@ -239,20 +321,27 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
-  - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
   - 🇯🇵 JP 日本01
+  - 🇯🇵 JP 日本02
   - 🇸🇬 SG 新加坡01
+  - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
+  - 🇺🇸 US 美国05
+  - 🇺🇸 US 美国06
+  - 🇺🇸 US 美国07
+  - 🇺🇸 US 美国08
+  - 🇺🇸 US 美国09
+  - 🇺🇸 US 美国10
+  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇩🇪 DE 德国01
-  - 🇷🇴 RO 罗马尼亚01
+  - 🇳🇱 NL 荷兰02
+  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
+  - 🇸🇦 其他01
   - 🌐 其他02
-  - 🌐 其他03
 - name: 🌏 亚太低延迟
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -260,47 +349,61 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
-  - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
   - 🇯🇵 JP 日本01
+  - 🇯🇵 JP 日本02
   - 🇸🇬 SG 新加坡01
+  - 🇸🇬 SG 新加坡02
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
   interval: 120
   lazy: false
   proxies:
-  - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
   - 🇯🇵 JP 日本01
+  - 🇯🇵 JP 日本02
   - 🇸🇬 SG 新加坡01
+  - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
+  - 🇺🇸 US 美国05
+  - 🇺🇸 US 美国06
+  - 🇺🇸 US 美国07
+  - 🇺🇸 US 美国08
+  - 🇺🇸 US 美国09
+  - 🇺🇸 US 美国10
+  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇩🇪 DE 德国01
-  - 🇷🇴 RO 罗马尼亚01
+  - 🇳🇱 NL 荷兰02
+  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
+  - 🇸🇦 其他01
   - 🌐 其他02
-  - 🌐 其他03
 - name: 🖐️ 手动切换
   type: select
   proxies:
-  - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
   - 🇯🇵 JP 日本01
+  - 🇯🇵 JP 日本02
   - 🇸🇬 SG 新加坡01
+  - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
+  - 🇺🇸 US 美国05
+  - 🇺🇸 US 美国06
+  - 🇺🇸 US 美国07
+  - 🇺🇸 US 美国08
+  - 🇺🇸 US 美国09
+  - 🇺🇸 US 美国10
+  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇩🇪 DE 德国01
-  - 🇷🇴 RO 罗马尼亚01
+  - 🇳🇱 NL 荷兰02
+  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
+  - 🇸🇦 其他01
   - 🌐 其他02
-  - 🌐 其他03
 - name: 🤖 AI 服务
   type: select
   proxies:
@@ -319,7 +422,6 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - 🛡️ 故障转移
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
@@ -333,7 +435,6 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
-  - 🇭🇰 香港节点
   - 🇪🇺 欧洲节点
   - ♻️ 自动选择
   - 🖐️ 手动切换
@@ -343,7 +444,6 @@ proxy-groups:
   - 🚀 节点选择
   - 🌏 亚太低延迟
   - 🇸🇬 新加坡节点
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇺🇸 美国节点
   - 🛡️ 故障转移
@@ -355,7 +455,6 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - 🛡️ 故障转移
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
@@ -369,7 +468,6 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - DIRECT
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
@@ -397,7 +495,6 @@ proxy-groups:
   proxies:
   - DIRECT
   - 🚀 节点选择
-  - 🇭🇰 香港节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇺🇸 美国节点
@@ -421,15 +518,6 @@ proxy-groups:
   - ♻️ 自动选择
   - 🛡️ 故障转移
   - 🖐️ 手动切换
-- name: 🇭🇰 香港节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 50
-  lazy: false
-  proxies:
-  - 🇭🇰 HK 香港01
-  - 🇭🇰 HK 香港02
 - name: 🇯🇵 日本节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -438,6 +526,7 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇯🇵 JP 日本01
+  - 🇯🇵 JP 日本02
 - name: 🇸🇬 新加坡节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -446,6 +535,7 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇸🇬 SG 新加坡01
+  - 🇸🇬 SG 新加坡02
 - name: 🇺🇸 美国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -457,6 +547,13 @@ proxy-groups:
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
   - 🇺🇸 US 美国04
+  - 🇺🇸 US 美国05
+  - 🇺🇸 US 美国06
+  - 🇺🇸 US 美国07
+  - 🇺🇸 US 美国08
+  - 🇺🇸 US 美国09
+  - 🇺🇸 US 美国10
+  - 🇺🇸 US 美国11
 - name: 🇪🇺 欧洲节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -465,8 +562,8 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇳🇱 NL 荷兰01
-  - 🇩🇪 DE 德国01
-  - 🇷🇴 RO 罗马尼亚01
+  - 🇳🇱 NL 荷兰02
+  - 🇷🇺 RU 俄罗斯01
 - name: 🌐 其他节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -475,8 +572,8 @@ proxy-groups:
   lazy: false
   proxies:
   - 🌐 其他01
+  - 🇸🇦 其他01
   - 🌐 其他02
-  - 🌐 其他03
 rule-providers:
   private:
     type: http

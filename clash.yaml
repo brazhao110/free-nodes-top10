@@ -1,5 +1,5 @@
 # free-nodes-top10 — Mihomo / Clash Meta 完整配置
-# 更新时间: 2027-01-02 00:03:17 +08:00 | 在线节点: 21
+# 更新时间: 2027-01-02 11:41:54 +08:00 | 在线节点: 24
 # 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
 # 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
 # 仅限临时备用，勿用于网银/支付登录。
@@ -48,128 +48,55 @@ dns:
   - https://doh.pub/dns-query
 proxies:
 - name: 🇯🇵 JP 日本01
-  obfs: salamander
-  obfs-password: bstvav34c52yyiry
-  password: vn6ur865fuguzrhm
-  port: 10646
-  server: 156.231.116.252
-  sni: 156.231.116.252
-  type: hysteria2
-  skip-cert-verify: true
-  udp: true
-- name: 🇯🇵 JP 日本02
-  server: 45.143.234.187
-  port: 443
-  type: vless
-  uuid: 17d0cecd-f88b-442f-a569-2be8ae2a3f0b
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6zbyAGTOEGPs8sbqJHrLXUuMzJDMfS6vtmyPbgBgITg
-    short-id: 6fe1843d7ae4a7ee
-  servername: www.apple.com
-  client-fingerprint: firefox
+  type: vmess
+  server: 163.8.44.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇰🇷 KR 韩国01
+  type: hysteria2
+  server: 151.245.106.49
+  port: 8444
+  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: Hpp7fuZbpiaWTVGR
   udp: true
 - name: 🇸🇬 SG 新加坡01
-  server: 18.136.202.250
-  port: 443
   type: vless
-  uuid: 627d2f8b-732f-4089-9288-9eb48b9d3a39
-  tls: true
+  server: 34.143.198.16
+  port: 443
+  uuid: ca71450e-52a9-456c-8d94-235626c34ca7
   flow: xtls-rprx-vision
-  reality-opts:
-    public-key: jWtytRxB31Gi9JFRAOqEfspHv-wcVnDRWQzbAViSi2c
-    short-id: 183dc5f4be0abfb8
-  servername: www.apple.com
+  tls: true
+  servername: www.cloudflare.com
   client-fingerprint: chrome
-  network: tcp
+  reality-opts:
+    public-key: U7KeMsL4TR8AgllcH1Y21f0zIdOtiE6tk3nca9KEs1Y
+    short-id: 6ba85179e30d4fc2
   udp: true
 - name: 🇸🇬 SG 新加坡02
-  server: sg-sg-003.superfast-vpn.com
-  port: 443
-  type: vless
-  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
+  type: vmess
+  server: sg2.spread-dev.com
+  port: 8443
+  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
-    short-id: 2a51b55c
-  servername: www.googletagmanager.com
-  client-fingerprint: chrome
-  network: tcp
+  servername: sg2.spread-dev.com
+  ws-opts:
+    path: /a596c1dbbd730/
+    headers:
+      Host: sg2.spread-dev.com
   udp: true
 - name: 🇺🇸 US 美国01
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 209.50.228.248
-  skip-cert-verify: true
-  sni: ma2.freeguard.org
-  type: hysteria2
-  udp: true
-- name: 🇺🇸 US 美国02
-  type: vmess
-  server: 169.197.141.95
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸 US 美国03
-  type: vmess
-  server: 87.249.134.168
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- client-fingerprint: chrome
-  name: 🇺🇸 US 美国04
-  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
-  port: 443
-  server: 216.167.38.175
-  skip-cert-verify: false
-  sni: 216-167-38-175.sslip.io
-  type: trojan
-  udp: true
-- auth: 35a9ecb40902c0046d5e3288fdd209a6
-  name: 🇺🇸 US 美国05
-  password: 35a9ecb40902c0046d5e3288fdd209a6
-  port: 8443
-  server: 64.83.31.233
-  skip-cert-verify: true
-  sni: 64.83.31.233
-  type: hysteria2
-  udp: true
-- name: 🇺🇸 US 美国06
-  server: 23.27.245.207
-  port: 443
-  type: vless
-  uuid: 82f959c3-f99f-4357-ab2b-f779e14e6676
-  tls: true
-  flow: xtls-rprx-vision
-  servername: 23.27.245.207.sslip.io
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇺🇸 US 美国07
-  type: vmess
-  server: 169.197.141.121
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸 US 美国08
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
   server: 23.82.99.162
@@ -177,18 +104,29 @@ proxies:
   sni: dal3.freeguard.org
   type: hysteria2
   udp: true
-- name: 🇺🇸 US 美国09
-  server: 45.43.192.24
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 US 美国02
   port: 11371
+  server: 45.43.192.24
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
   udp: true
-- name: 🇺🇸 US 美国10
+- name: 🇺🇸 US 美国03
+  type: vless
+  server: 23.27.245.207
+  port: 443
+  uuid: 82f959c3-f99f-4357-ab2b-f779e14e6676
+  encryption: none
+  tls: true
+  servername: 23.27.245.207.sslip.io
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  udp: true
+- name: 🇺🇸 US 美国04
   server: 38.246.235.82
   port: 2053
   type: vless
@@ -202,67 +140,183 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 US 美国11
-  server: 38.91.100.217
-  port: 1270
+- name: 🇺🇸 US 美国05
   type: vmess
+  server: 162.251.61.16
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  network: tcp
   tls: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇺🇸 US 美国06
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 209.50.228.248
   skip-cert-verify: true
+  sni: ma2.freeguard.org
+  type: hysteria2
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 US 美国07
+  port: 1270
+  server: 38.91.100.217
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇺🇸 US 美国08
+  type: vmess
+  server: 31.56.102.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
   servername: xmfhlpy.com
   udp: true
 - alterId: 0
   cipher: auto
-  name: 🇳🇱 NL 荷兰01
-  network: tcp
-  port: 11371
-  server: 95.155.131.132
-  servername: xmfhlpy.com
+  name: 🇺🇸 US 美国09
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
   skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- name: 🇺🇸 US 美国10
+  type: vmess
+  server: 31.56.102.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇳🇱 NL 荷兰01
+  type: vmess
+  server: 95.155.131.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🌐 其他01
+  type: vless
+  server: 207.210.103.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- alterId: 0
+  cipher: auto
+  name: 🇧🇬 BG 保加利亚01
+  network: tcp
+  port: 1270
+  server: 82.22.99.17
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- alpn:
-  - h2
+- name: 🇵🇱 PL 波兰01
+  server: 82.41.162.99
+  port: 443
+  type: vless
+  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
+  tls: true
+  reality-opts:
+    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
+    short-id: 466cbc3ae8aac71c
+  servername: 19636dx.pl15.hollins.pics
   client-fingerprint: chrome
-  encryption: none
-  name: 🇳🇱 NL 荷兰02
   network: xhttp
-  port: 8443
-  server: gcgliii.figlimigli.ink
-  servername: gcgliii.figlimigli.ink
+  xhttp-opts:
+    path: /b8781628721c
+    host: 19636dx.pl15.hollins.pics
+  udp: true
+- client-fingerprint: firefox
+  name: 🇷🇴 RO 罗马尼亚01
+  network: ws
+  port: 443
+  server: 82.148.239.211
+  servername: de10-ru.node.aleque-cdn.net
   tls: true
   type: vless
   udp: true
-  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
-  xhttp-opts:
-    mode: stream-up
-    path: /orbit/acb41978d52a339771d00d9337ae4402
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  ws-opts:
+    headers:
+      Host: ''
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+    path: /entry/aleque/de10
   xudp: true
+- client-fingerprint: chrome
+  name: 🇺🇸 US 美国11
+  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  port: 443
+  server: 216.167.38.175
+  skip-cert-verify: false
+  sni: 216-167-38-175.sslip.io
+  type: trojan
+  udp: true
 - alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  encryption: none
-  name: 🇷🇺 RU 俄罗斯01
-  network: xhttp
-  port: 8444
-  server: 185.126.66.103
-  servername: ru-366-72e2.tunel-to-russia.site
+  - h3
+  client-fingerprint: chrome
+  name: 🌐 其他02
+  network: ws
+  port: 443
+  server: 104.21.46.87
+  servername: lunex.zonexbest.xyz
   tls: true
   type: vless
+  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  ws-opts:
+    headers:
+      Host: lunex.zonexbest.xyz
+    path: /Lunex
   udp: true
-  uuid: 68e18236-7c1d-4649-b7a1-34a530e50b16
-  xhttp-opts:
-    host: ru-366-72e2.tunel-to-russia.site
-    mode: auto
-    path: /xh
+- alterId: 0
+  cipher: auto
+  name: 🇧🇬 BG 保加利亚02
+  network: tcp
+  port: 1270
+  server: 82.22.99.17
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- name: 🌐 其他01
+- name: 🌐 其他03
   password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
   server: 103.97.91.17
@@ -284,22 +338,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- alpn:
-  - h3
-  client-fingerprint: chrome
-  name: 🌐 其他02
-  network: ws
-  port: 443
-  server: 104.21.46.87
-  servername: lunex.zonexbest.xyz
-  tls: true
-  type: vless
-  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
-  ws-opts:
-    headers:
-      Host: lunex.zonexbest.xyz
-    path: /Lunex
-  udp: true
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -309,6 +347,7 @@ proxy-groups:
   - 🛡️ 故障转移
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
+  - 🇰🇷 韩国节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -322,7 +361,7 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇯🇵 JP 日本01
-  - 🇯🇵 JP 日本02
+  - 🇰🇷 KR 韩国01
   - 🇸🇬 SG 新加坡01
   - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
@@ -335,13 +374,16 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇳🇱 NL 荷兰02
-  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
-  - 🇸🇦 其他01
+  - 🇧🇬 BG 保加利亚01
+  - 🇵🇱 PL 波兰01
+  - 🇷🇴 RO 罗马尼亚01
+  - 🇺🇸 US 美国11
   - 🌐 其他02
+  - 🇧🇬 BG 保加利亚02
+  - 🌐 其他03
+  - 🇸🇦 其他01
 - name: 🌏 亚太低延迟
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -350,7 +392,7 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇯🇵 JP 日本01
-  - 🇯🇵 JP 日本02
+  - 🇰🇷 KR 韩国01
   - 🇸🇬 SG 新加坡01
   - 🇸🇬 SG 新加坡02
 - name: 🛡️ 故障转移
@@ -360,7 +402,7 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇯🇵 JP 日本01
-  - 🇯🇵 JP 日本02
+  - 🇰🇷 KR 韩国01
   - 🇸🇬 SG 新加坡01
   - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
@@ -373,18 +415,21 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇳🇱 NL 荷兰02
-  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
-  - 🇸🇦 其他01
+  - 🇧🇬 BG 保加利亚01
+  - 🇵🇱 PL 波兰01
+  - 🇷🇴 RO 罗马尼亚01
+  - 🇺🇸 US 美国11
   - 🌐 其他02
+  - 🇧🇬 BG 保加利亚02
+  - 🌐 其他03
+  - 🇸🇦 其他01
 - name: 🖐️ 手动切换
   type: select
   proxies:
   - 🇯🇵 JP 日本01
-  - 🇯🇵 JP 日本02
+  - 🇰🇷 KR 韩国01
   - 🇸🇬 SG 新加坡01
   - 🇸🇬 SG 新加坡02
   - 🇺🇸 US 美国01
@@ -397,13 +442,16 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇺🇸 US 美国11
   - 🇳🇱 NL 荷兰01
-  - 🇳🇱 NL 荷兰02
-  - 🇷🇺 RU 俄罗斯01
   - 🌐 其他01
-  - 🇸🇦 其他01
+  - 🇧🇬 BG 保加利亚01
+  - 🇵🇱 PL 波兰01
+  - 🇷🇴 RO 罗马尼亚01
+  - 🇺🇸 US 美国11
   - 🌐 其他02
+  - 🇧🇬 BG 保加利亚02
+  - 🌐 其他03
+  - 🇸🇦 其他01
 - name: 🤖 AI 服务
   type: select
   proxies:
@@ -411,6 +459,7 @@ proxy-groups:
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
   - 🇪🇺 欧洲节点
+  - 🇰🇷 韩国节点
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -424,6 +473,7 @@ proxy-groups:
   - 🛡️ 故障转移
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
+  - 🇰🇷 韩国节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -457,6 +507,7 @@ proxy-groups:
   - 🛡️ 故障转移
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
+  - 🇰🇷 韩国节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -470,6 +521,7 @@ proxy-groups:
   - DIRECT
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
+  - 🇰🇷 韩国节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -526,7 +578,6 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇯🇵 JP 日本01
-  - 🇯🇵 JP 日本02
 - name: 🇸🇬 新加坡节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -536,6 +587,14 @@ proxy-groups:
   proxies:
   - 🇸🇬 SG 新加坡01
   - 🇸🇬 SG 新加坡02
+- name: 🇰🇷 韩国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  lazy: false
+  proxies:
+  - 🇰🇷 KR 韩国01
 - name: 🇺🇸 美国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -562,8 +621,10 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇳🇱 NL 荷兰01
-  - 🇳🇱 NL 荷兰02
-  - 🇷🇺 RU 俄罗斯01
+  - 🇧🇬 BG 保加利亚01
+  - 🇵🇱 PL 波兰01
+  - 🇷🇴 RO 罗马尼亚01
+  - 🇧🇬 BG 保加利亚02
 - name: 🌐 其他节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -572,8 +633,9 @@ proxy-groups:
   lazy: false
   proxies:
   - 🌐 其他01
-  - 🇸🇦 其他01
   - 🌐 其他02
+  - 🌐 其他03
+  - 🇸🇦 其他01
 rule-providers:
   private:
     type: http

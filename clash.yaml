@@ -1,5 +1,5 @@
 # free-nodes-top10 — Mihomo / Clash Meta 完整配置
-# 更新时间: 2027-01-02 11:41:54 +08:00 | 在线节点: 24
+# 更新时间: 2027-01-02 22:48:25 +08:00 | 在线节点: 29
 # 订阅地址 (jsDelivr, 自动清缓存推荐): https://cdn.jsdelivr.net/gh/brazhao110/free-nodes-top10@main/clash.yaml
 # 订阅地址 (Statically):               https://cdn.statically.io/gh/brazhao110/free-nodes-top10/main/clash.yaml
 # 仅限临时备用，勿用于网银/支付登录。
@@ -47,9 +47,23 @@ dns:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
 proxies:
-- name: 🇯🇵 JP 日本01
+- name: 🇭🇰 HK 香港01
+  server: 39.109.101.59
+  port: 8443
+  type: vless
+  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
+    short-id: b23efa60
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇹🇼 TW 台湾01
   type: vmess
-  server: 163.8.44.8
+  server: 136.176.200.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -58,64 +72,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   udp: true
-- name: 🇰🇷 KR 韩国01
-  type: hysteria2
-  server: 151.245.106.49
-  port: 8444
-  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: Hpp7fuZbpiaWTVGR
-  udp: true
-- name: 🇸🇬 SG 新加坡01
-  type: vless
-  server: 34.143.198.16
-  port: 443
-  uuid: ca71450e-52a9-456c-8d94-235626c34ca7
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: U7KeMsL4TR8AgllcH1Y21f0zIdOtiE6tk3nca9KEs1Y
-    short-id: 6ba85179e30d4fc2
-  udp: true
-- name: 🇸🇬 SG 新加坡02
-  type: vmess
-  server: sg2.spread-dev.com
-  port: 8443
-  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  servername: sg2.spread-dev.com
-  ws-opts:
-    path: /a596c1dbbd730/
-    headers:
-      Host: sg2.spread-dev.com
-  udp: true
 - name: 🇺🇸 US 美国01
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 23.82.99.162
-  skip-cert-verify: true
-  sni: dal3.freeguard.org
-  type: hysteria2
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸 US 美国02
-  port: 11371
-  server: 45.43.192.24
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  udp: true
-- name: 🇺🇸 US 美国03
   type: vless
   server: 23.27.245.207
   port: 443
@@ -126,7 +83,45 @@ proxies:
   skip-cert-verify: true
   flow: xtls-rprx-vision
   udp: true
-- name: 🇺🇸 US 美国04
+- name: 🇺🇸 US 美国02
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 23.82.99.162
+  skip-cert-verify: true
+  sni: dal3.freeguard.org
+  type: hysteria2
+  udp: true
+- auth: 9180a5d0c6d210deafd3
+  name: 🇺🇸 US 美国03
+  obfs: salamander
+  obfs-password: f8ceea3b22c936043d4e
+  password: 9180a5d0c6d210deafd3
+  port: 8444
+  server: 198.44.19.125
+  skip-cert-verify: true
+  sni: 198-44-19-125.sslip.io
+  type: hysteria2
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 US 美国04
+  port: 11371
+  server: 45.43.192.24
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+- name: 🇺🇸 US 美国05
+  server: 216.167.38.175
+  port: 443
+  type: trojan
+  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  sni: 216-167-38-175.sslip.io
+  skip-cert-verify: false
+  udp: true
+- name: 🇺🇸 US 美国06
   server: 38.246.235.82
   port: 2053
   type: vless
@@ -140,25 +135,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 US 美国05
-  type: vmess
-  server: 162.251.61.16
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸 US 美国06
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 209.50.228.248
-  skip-cert-verify: true
-  sni: ma2.freeguard.org
-  type: hysteria2
-  udp: true
 - alterId: 0
   cipher: auto
   name: 🇺🇸 US 美国07
@@ -171,33 +147,14 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: 🇺🇸 US 美国08
-  type: vmess
-  server: 31.56.102.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸 US 美国09
-  network: ws
-  port: 443
-  server: 172.67.190.164
-  servername: guanwang.awsno.com
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 209.50.228.248
   skip-cert-verify: true
-  tls: true
-  type: vmess
+  sni: ma2.freeguard.org
+  type: hysteria2
   udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-- name: 🇺🇸 US 美国10
+- name: 🇺🇸 US 美国09
   type: vmess
   server: 31.56.102.33
   port: 11371
@@ -208,18 +165,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   udp: true
-- name: 🇳🇱 NL 荷兰01
-  type: vmess
-  server: 95.155.131.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🌐 其他01
+- name: 🇺🇸 US 美国10
   type: vless
   server: 207.210.103.16
   port: 52014
@@ -235,10 +181,95 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
 - alterId: 0
   cipher: auto
-  name: 🇧🇬 BG 保加利亚01
+  name: 🇺🇸 US 美国11
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇺🇸 US 美国12
+  network: ws
+  port: 443
+  server: adheres-scruple.quick-cdn.net
+  servername: adheres-scruple.quick-cdn.net
+  tls: true
+  type: vless
+  udp: true
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: adheres-scruple.quick-cdn.net
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36
+    path: /ws
+  xudp: true
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇺🇸 US 美国13
+  network: ws
+  port: 443
+  server: piracy-android.video-streams.org
+  servername: piracy-android.video-streams.org
+  tls: true
+  type: vless
+  udp: true
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: piracy-android.video-streams.org
+      User-Agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.106 Safari/537.36
+    path: /ws
+  xudp: true
+- client-fingerprint: chrome
+  encryption: none
+  name: 🇺🇸 US 美国14
+  network: ws
+  port: 443
+  server: 146.75.41.242
+  servername: anecdotal-part.video-streams.org
+  tls: true
+  type: vless
+  udp: true
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: anecdotal-part.video-streams.org
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36
+    path: /ws
+  xudp: true
+- name: 🇳🇱 NL 荷兰01
+  server: 95.155.131.115
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
   network: tcp
-  port: 1270
-  server: 82.22.99.17
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇳🇱 NL 荷兰02
+  network: tcp
+  port: 11371
+  server: 95.155.131.78
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
@@ -246,47 +277,152 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- name: 🇵🇱 PL 波兰01
-  server: 82.41.162.99
-  port: 443
-  type: vless
-  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
-  tls: true
-  reality-opts:
-    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
-    short-id: 466cbc3ae8aac71c
-  servername: 19636dx.pl15.hollins.pics
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /b8781628721c
-    host: 19636dx.pl15.hollins.pics
-  udp: true
-- client-fingerprint: firefox
-  name: 🇷🇴 RO 罗马尼亚01
+- client-fingerprint: chrome
+  encryption: none
+  name: 🇳🇱 NL 荷兰03
   network: ws
-  port: 443
-  server: 82.148.239.211
-  servername: de10-ru.node.aleque-cdn.net
+  port: 2083
+  server: 141.0.187.228
+  servername: speedtestmark.com
   tls: true
   type: vless
   udp: true
-  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
   ws-opts:
     headers:
       Host: ''
-      User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
-    path: /entry/aleque/de10
+      User-Agent: Mozilla/5.0 (Linux; Android 8.0.0; FIG-LX3 Build/HUAWEIFIG-LX3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36
+    path: /vless-ws
+  xudp: true
+- alterId: 0
+  cipher: auto
+  name: 🇵🇹 PT 葡萄牙01
+  port: 1270
+  server: 185.222.203.17
+  servername: xmfhlpy.com
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: firefox
+  name: 🇳🇱 NL 荷兰04
+  network: tcp
+  port: 443
+  server: 153.70.230.18
+  servername: media11139cff.juivert.ir
+  tls: true
+  type: vless
+  udp: true
+  uuid: ad2a3c5f-689a-437a-beae-768e96757c3f
+  xudp: true
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇵🇱 PL 波兰01
+  network: xhttp
+  port: 2053
+  server: 179.253.95.188
+  servername: streamlive.portal-guard.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
+  xhttp-opts:
+    host: streamlive.portal-guard.com
+    mode: auto
+    path: /assets/stream-7e92c4/
   xudp: true
 - client-fingerprint: chrome
-  name: 🇺🇸 US 美国11
-  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
-  port: 443
-  server: 216.167.38.175
-  skip-cert-verify: false
-  sni: 216-167-38-175.sslip.io
-  type: trojan
+  name: 🇵🇱 PL 波兰02
+  network: xhttp
+  port: 2053
+  server: 179.253.95.106
+  servername: streamlive.portal-guard.com
+  tls: true
+  type: vless
   udp: true
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
+  xhttp-opts:
+    host: streamlive.portal-guard.com
+    mode: auto
+    path: /assets/stream-7e92c4/
+  xudp: true
+- client-fingerprint: firefox
+  encryption: none
+  name: 🇵🇱 PL 波兰03
+  network: xhttp
+  port: 2053
+  server: 179.253.95.160
+  servername: streamlive.portal-guard.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
+  xhttp-opts:
+    host: streamlive.portal-guard.com
+    mode: auto
+    path: /assets/stream-7e92c4/
+  xudp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇪🇪 EE 爱沙尼亚01
+  network: xhttp
+  port: 8443
+  server: 132.243.65.220
+  servername: ee3.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  xudp: true
+- name: 🇸🇦 其他01
+  server: 130.94.120.81
+  port: 443
+  type: vless
+  uuid: 02889acc-ec94-4529-bb57-1ea9c0c82d92
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: H9m_8VF9PWF2NTCNCJT38h3zFB5rj0rC33NI56UVQ2w
+    short-id: bab903504066c4ca
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🌐 其他01
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 103.97.91.17
+  skip-cert-verify: true
+  sni: la.freeguard.org
+  type: hysteria2
+  udp: true
+- alpn:
+  - h3
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: 🇭🇰 HK 香港02
+  network: xhttp
+  port: 8443
+  server: 162.159.141.236
+  servername: hktk.210z.dev
+  tls: true
+  type: vless
+  udp: true
+  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
+  xhttp-opts:
+    host: hktk.210z.dev
+    mode: auto
+    path: /tiktok
+  xudp: true
 - alpn:
   - h3
   client-fingerprint: chrome
@@ -303,41 +439,6 @@ proxies:
       Host: lunex.zonexbest.xyz
     path: /Lunex
   udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇧🇬 BG 保加利亚02
-  network: tcp
-  port: 1270
-  server: 82.22.99.17
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- name: 🌐 其他03
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 103.97.91.17
-  skip-cert-verify: true
-  sni: la.freeguard.org
-  type: hysteria2
-  udp: true
-- name: 🇸🇦 其他01
-  server: 130.94.120.81
-  port: 443
-  type: vless
-  uuid: 02889acc-ec94-4529-bb57-1ea9c0c82d92
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: H9m_8VF9PWF2NTCNCJT38h3zFB5rj0rC33NI56UVQ2w
-    short-id: bab903504066c4ca
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -345,9 +446,8 @@ proxy-groups:
   - ♻️ 自动选择
   - 🌏 亚太低延迟
   - 🛡️ 故障转移
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
-  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -360,10 +460,8 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
-  - 🇯🇵 JP 日本01
-  - 🇰🇷 KR 韩国01
-  - 🇸🇬 SG 新加坡01
-  - 🇸🇬 SG 新加坡02
+  - 🇭🇰 HK 香港01
+  - 🇹🇼 TW 台湾01
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
@@ -374,16 +472,23 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇳🇱 NL 荷兰01
-  - 🌐 其他01
-  - 🇧🇬 BG 保加利亚01
-  - 🇵🇱 PL 波兰01
-  - 🇷🇴 RO 罗马尼亚01
   - 🇺🇸 US 美国11
-  - 🌐 其他02
-  - 🇧🇬 BG 保加利亚02
-  - 🌐 其他03
+  - 🇺🇸 US 美国12
+  - 🇺🇸 US 美国13
+  - 🇺🇸 US 美国14
+  - 🇳🇱 NL 荷兰01
+  - 🇳🇱 NL 荷兰02
+  - 🇳🇱 NL 荷兰03
+  - 🇵🇹 PT 葡萄牙01
+  - 🇳🇱 NL 荷兰04
+  - 🇵🇱 PL 波兰01
+  - 🇵🇱 PL 波兰02
+  - 🇵🇱 PL 波兰03
+  - 🇪🇪 EE 爱沙尼亚01
   - 🇸🇦 其他01
+  - 🌐 其他01
+  - 🇭🇰 HK 香港02
+  - 🌐 其他02
 - name: 🌏 亚太低延迟
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -391,20 +496,18 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
-  - 🇯🇵 JP 日本01
-  - 🇰🇷 KR 韩国01
-  - 🇸🇬 SG 新加坡01
-  - 🇸🇬 SG 新加坡02
+  - 🇭🇰 HK 香港01
+  - 🇹🇼 TW 台湾01
+  - 🇭🇰 HK 香港02
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
   interval: 120
   lazy: false
   proxies:
-  - 🇯🇵 JP 日本01
-  - 🇰🇷 KR 韩国01
-  - 🇸🇬 SG 新加坡01
-  - 🇸🇬 SG 新加坡02
+  - 🇭🇰 HK 香港01
+  - 🇹🇼 TW 台湾01
+  - 🇭🇰 HK 香港02
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
@@ -415,23 +518,27 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇳🇱 NL 荷兰01
-  - 🌐 其他01
-  - 🇧🇬 BG 保加利亚01
-  - 🇵🇱 PL 波兰01
-  - 🇷🇴 RO 罗马尼亚01
   - 🇺🇸 US 美国11
-  - 🌐 其他02
-  - 🇧🇬 BG 保加利亚02
-  - 🌐 其他03
+  - 🇺🇸 US 美国12
+  - 🇺🇸 US 美国13
+  - 🇺🇸 US 美国14
+  - 🇳🇱 NL 荷兰01
+  - 🇳🇱 NL 荷兰02
+  - 🇳🇱 NL 荷兰03
+  - 🇵🇹 PT 葡萄牙01
+  - 🇳🇱 NL 荷兰04
+  - 🇵🇱 PL 波兰01
+  - 🇵🇱 PL 波兰02
+  - 🇵🇱 PL 波兰03
+  - 🇪🇪 EE 爱沙尼亚01
   - 🇸🇦 其他01
+  - 🌐 其他01
+  - 🌐 其他02
 - name: 🖐️ 手动切换
   type: select
   proxies:
-  - 🇯🇵 JP 日本01
-  - 🇰🇷 KR 韩国01
-  - 🇸🇬 SG 新加坡01
-  - 🇸🇬 SG 新加坡02
+  - 🇭🇰 HK 香港01
+  - 🇹🇼 TW 台湾01
   - 🇺🇸 US 美国01
   - 🇺🇸 US 美国02
   - 🇺🇸 US 美国03
@@ -442,24 +549,29 @@ proxy-groups:
   - 🇺🇸 US 美国08
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
-  - 🇳🇱 NL 荷兰01
-  - 🌐 其他01
-  - 🇧🇬 BG 保加利亚01
-  - 🇵🇱 PL 波兰01
-  - 🇷🇴 RO 罗马尼亚01
   - 🇺🇸 US 美国11
-  - 🌐 其他02
-  - 🇧🇬 BG 保加利亚02
-  - 🌐 其他03
+  - 🇺🇸 US 美国12
+  - 🇺🇸 US 美国13
+  - 🇺🇸 US 美国14
+  - 🇳🇱 NL 荷兰01
+  - 🇳🇱 NL 荷兰02
+  - 🇳🇱 NL 荷兰03
+  - 🇵🇹 PT 葡萄牙01
+  - 🇳🇱 NL 荷兰04
+  - 🇵🇱 PL 波兰01
+  - 🇵🇱 PL 波兰02
+  - 🇵🇱 PL 波兰03
+  - 🇪🇪 EE 爱沙尼亚01
   - 🇸🇦 其他01
+  - 🌐 其他01
+  - 🇭🇰 HK 香港02
+  - 🌐 其他02
 - name: 🤖 AI 服务
   type: select
   proxies:
   - 🇺🇸 美国节点
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
+  - 🇹🇼 台湾节点
   - 🇪🇺 欧洲节点
-  - 🇰🇷 韩国节点
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -471,9 +583,8 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - 🛡️ 故障转移
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
-  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -483,8 +594,8 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - 🇺🇸 美国节点
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
+  - 🇹🇼 台湾节点
+  - 🇭🇰 香港节点
   - 🇪🇺 欧洲节点
   - ♻️ 自动选择
   - 🖐️ 手动切换
@@ -493,8 +604,7 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - 🌏 亚太低延迟
-  - 🇸🇬 新加坡节点
-  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
   - 🇺🇸 美国节点
   - 🛡️ 故障转移
   - 🖐️ 手动切换
@@ -505,9 +615,8 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - 🛡️ 故障转移
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
-  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -519,9 +628,8 @@ proxy-groups:
   - 🌏 亚太低延迟
   - ♻️ 自动选择
   - DIRECT
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
-  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
   - 🇪🇺 欧洲节点
   - 🌐 其他节点
@@ -547,8 +655,7 @@ proxy-groups:
   proxies:
   - DIRECT
   - 🚀 节点选择
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
   - 🇺🇸 美国节点
   - 🖐️ 手动切换
 - name: 🛑 广告拦截
@@ -570,31 +677,23 @@ proxy-groups:
   - ♻️ 自动选择
   - 🛡️ 故障转移
   - 🖐️ 手动切换
-- name: 🇯🇵 日本节点
+- name: 🇭🇰 香港节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 180
   tolerance: 50
   lazy: false
   proxies:
-  - 🇯🇵 JP 日本01
-- name: 🇸🇬 新加坡节点
+  - 🇭🇰 HK 香港01
+  - 🇭🇰 HK 香港02
+- name: 🇹🇼 台湾节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 180
   tolerance: 50
   lazy: false
   proxies:
-  - 🇸🇬 SG 新加坡01
-  - 🇸🇬 SG 新加坡02
-- name: 🇰🇷 韩国节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 50
-  lazy: false
-  proxies:
-  - 🇰🇷 KR 韩国01
+  - 🇹🇼 TW 台湾01
 - name: 🇺🇸 美国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -613,6 +712,9 @@ proxy-groups:
   - 🇺🇸 US 美国09
   - 🇺🇸 US 美国10
   - 🇺🇸 US 美国11
+  - 🇺🇸 US 美国12
+  - 🇺🇸 US 美国13
+  - 🇺🇸 US 美国14
 - name: 🇪🇺 欧洲节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -621,10 +723,14 @@ proxy-groups:
   lazy: false
   proxies:
   - 🇳🇱 NL 荷兰01
-  - 🇧🇬 BG 保加利亚01
+  - 🇳🇱 NL 荷兰02
+  - 🇳🇱 NL 荷兰03
+  - 🇵🇹 PT 葡萄牙01
+  - 🇳🇱 NL 荷兰04
   - 🇵🇱 PL 波兰01
-  - 🇷🇴 RO 罗马尼亚01
-  - 🇧🇬 BG 保加利亚02
+  - 🇵🇱 PL 波兰02
+  - 🇵🇱 PL 波兰03
+  - 🇪🇪 EE 爱沙尼亚01
 - name: 🌐 其他节点
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -632,10 +738,9 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
+  - 🇸🇦 其他01
   - 🌐 其他01
   - 🌐 其他02
-  - 🌐 其他03
-  - 🇸🇦 其他01
 rule-providers:
   private:
     type: http
